@@ -14,3 +14,4 @@ design/preview-sprites.png
 __pycache__/
 *.pyc
 design/preview-*.png
+.pi-tasks/
