@@ -4,9 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCanvas } from '@napi-rs/canvas';
-import gifenc from 'gifenc';
-const { GIFEncoder, quantize, applyPalette } = gifenc;
 import sharp from 'sharp';
+import { encodeGif, paletteFor } from './lib/gif-delta.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -62,30 +61,25 @@ for (let t = 0; t < INFO.meet + 2.8; t += step) { R({ meet: 1, t }); grab(); }
 
 console.log('frames:', frames.length, 'at', FPS, 'fps');
 
-// 全局调色板：像素风颜色数远小于 256，取所有帧的并集量化一次，避免逐帧色偏
-const sample = [];
-for (let i = 0; i < frames.length; i += Math.max(1, Math.floor(frames.length / 40))) sample.push(frames[i]);
-const merged = Buffer.concat(sample);
-const palette = quantize(merged, 256, { format: 'rgb565' });
-console.log('palette size:', palette.length / 3);
+// 全局调色板：像素画的唯一色数通常 ≤256，无损直存（见 lib/gif-delta.mjs 的说明）
+const { palette, exact } = paletteFor(frames);
+console.log('palette size:', palette.length, exact ? '(exact)' : '(quantized)');
 
-const gif = GIFEncoder();
-for (const f of frames) {
-  gif.writeFrame(applyPalette(f, palette, 'rgb565'), 640, 180, { palette, delay: Math.round(1000 / FPS) });
-}
-gif.finish();
-const gifBuf = Buffer.from(gif.bytes());
+const delay = Math.round(1000 / FPS);
+// 发布目录里放增量透明版（体积小得多）；整帧版只用来喂 WebP，保证动画 WebP 的源与以前一致
+const plain = encodeGif({ frames, width: 640, height: 180, palette, delay, delta: false }).buffer;
+const gifBuf = encodeGif({ frames, width: 640, height: 180, palette, delay }).buffer;
 const gifPath = path.join(root, '..', 'profile', 'quest.gif');
 fs.writeFileSync(gifPath, gifBuf);
-console.log('GIF   ', (gifBuf.length / 1024).toFixed(0) + ' KB', gifPath);
+console.log('GIF   ', (gifBuf.length / 1024).toFixed(0) + ' KB', gifPath, '（整帧版 ' + (plain.length / 1024).toFixed(0) + ' KB）');
 
 // 动画 WebP：无损（像素画无损压缩率极高）与有损各出一份对比
 const losslessPath = path.join(root, '..', 'profile', 'quest.webp');
 // 有损版只是给人看体积对比的中间产物，写到 .tmp/（已 gitignore），不进发布目录
 const lossyPath = path.join(root, '..', '.tmp', 'quest-lossy.webp');
 fs.mkdirSync(path.dirname(lossyPath), { recursive: true });
-await sharp(gifBuf, { animated: true }).webp({ lossless: true, effort: 6 }).toFile(losslessPath);
-await sharp(gifBuf, { animated: true }).webp({ quality: 88, effort: 6 }).toFile(lossyPath);
+await sharp(plain, { animated: true }).webp({ lossless: true, effort: 6 }).toFile(losslessPath);
+await sharp(plain, { animated: true }).webp({ quality: 88, effort: 6 }).toFile(lossyPath);
 const ls = fs.statSync(losslessPath).size, ly = fs.statSync(lossyPath).size;
 console.log('WEBP  ', (ls / 1024).toFixed(0) + ' KB lossless → ' + (gifBuf.length / ls).toFixed(1) + '× 更小');
 console.log('WEBP  ', (ly / 1024).toFixed(0) + ' KB q88      → ' + (gifBuf.length / ly).toFixed(1) + '× 更小');

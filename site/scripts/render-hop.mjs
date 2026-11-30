@@ -4,10 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCanvas } from '@napi-rs/canvas';
-import gifenc from 'gifenc';
 import sharp from 'sharp';
-
-const { GIFEncoder, quantize, applyPalette } = gifenc;
+import { encodeGif, paletteFor } from './lib/gif-delta.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const FPS = Number(process.argv[2] || 20);
@@ -310,16 +308,15 @@ for (let f = 0; f < frames; f++) {
 console.log('canvas', W + 'x' + H, '| frames', frames, '@', FPS, 'fps | cycle', cycle.toFixed(2) + 's');
 console.log('mage jumps', trackM.length, '| knight jumps', trackK.length);
 
-const sample = [];
-for (let i = 0; i < framesBuf.length; i += Math.max(1, Math.floor(framesBuf.length / 30))) sample.push(framesBuf[i]);
-const palette = quantize(Buffer.concat(sample), 256, { format: 'rgb565' });
+const { palette, exact } = paletteFor(framesBuf);
+console.log('palette', palette.length, exact ? '(exact)' : '(quantized)');
 
-const gif = GIFEncoder();
-for (const f of framesBuf) gif.writeFrame(applyPalette(f, palette, 'rgb565'), W, H, { palette, delay: Math.round(1000 / FPS) });
-gif.finish();
-const gifBuf = Buffer.from(gif.bytes());
+const delay = Math.round(1000 / FPS);
+// 增量透明版进发布目录；整帧版只用来喂 WebP
+const plain = encodeGif({ frames: framesBuf, width: W, height: H, palette, delay, delta: false }).buffer;
+const gifBuf = encodeGif({ frames: framesBuf, width: W, height: H, palette, delay }).buffer;
 fs.writeFileSync(path.join(root, '../profile/hop.gif'), gifBuf);
-await sharp(gifBuf, { animated: true }).webp({ lossless: true, effort: 6 })
+await sharp(plain, { animated: true }).webp({ lossless: true, effort: 6 })
   .toFile(path.join(root, '../profile/hop.webp'));
 const ws = fs.statSync(path.join(root, '../profile/hop.webp')).size;
 console.log('GIF', (gifBuf.length / 1024).toFixed(0), 'KB | WEBP', (ws / 1024).toFixed(0), 'KB');
