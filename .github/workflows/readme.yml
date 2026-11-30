@@ -33,6 +33,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      # 等 YOUR_EMAIL 换成真邮箱后，给这行加 --strict（WARN 也拦）
+      # --strict：WARN 也拦。占位符清单已清空、重复锚点已修，没有遗留豁免
       - name: Lint README
-        run: python .github/scripts/validate_readme.py
+        run: python .github/scripts/validate_readme.py --strict

@@ -8,7 +8,7 @@ import playerData from './player.generated.json';
 // 文案（会随语言切换的部分）在 src/i18n/copy.ts，这里只留不需要翻译的数据
 export const site = {
   name: "Yourstandby",
-  email: "YOUR_EMAIL",
+  email: "luowei971024@gmail.com",
   url: "https://yourstandby.github.io",
   github: "https://github.com/Yourstandby",
   level: playerData.level,

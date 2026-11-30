@@ -16,11 +16,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DOCS = ["README.md", "README.zh-CN.md"]
 SITE_DATA = "site/src/data/site.ts"
 CARD_MAX_BYTES = 220_000          # 与 validate.py 的 MAX_BYTES 对齐
-PROFILE_BUDGET = 4_500_000        # profile/ 总量棘轮：只许往下调，不许上调
+# profile/ 总量棘轮：只许往下调，不许上调。增量透明 GIF 落地后从 4.5MB 收到 2.5MB
+# （当前实测 2.34MB，留约 7% 余量给卡片增补）。
+PROFILE_BUDGET = 2_500_000
 
 # 已登记的待修占位符。修好后从这里删掉——脚本对清单外的任何占位符都报错，
 # 这样"复制模板忘改"这类事故（YOUR-USERNAME / YOUR_EMAIL）不会再上线。
-KNOWN_PLACEHOLDERS = {"YOUR_EMAIL"}
+# 现在是空的：清单外的占位符一律拒绝，所以 readme.yml 可以开 --strict。
+KNOWN_PLACEHOLDERS = set()
 
 errors, warnings = [], []
 

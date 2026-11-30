@@ -35,7 +35,7 @@
 
 <!-- TODO(contact): 换成真实邮箱 -->
 <p align="center">
-<a href="mailto:YOUR_EMAIL">Email</a> ·
+<a href="mailto:luowei971024@gmail.com">Email</a> ·
 <a href="https://yourstandby.github.io/Yourstandby/">Website</a> ·
 <a href="https://github.com/Yourstandby">GitHub</a>
 </p>
@@ -112,7 +112,6 @@
 
 ---
 
-<a id="stack"></a>
 <a id="stack"></a>
 ## 03 / 技术栈 · Stack
 
@@ -262,7 +261,7 @@
 
 > 合作、提问、纠错都欢迎。给我一个可以复现问题的仓库链接，回复会快很多。
 >
-> [Email](mailto:YOUR_EMAIL) · [Website](https://yourstandby.github.io/Yourstandby/) · [GitHub](https://github.com/Yourstandby)
+> [Email](mailto:luowei971024@gmail.com) · [Website](https://yourstandby.github.io/Yourstandby/) · [GitHub](https://github.com/Yourstandby)
 
 ---
 
