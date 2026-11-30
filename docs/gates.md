@@ -27,7 +27,8 @@ fixture 里的日期与贡献量写死，渲染不碰网络也不碰 token。
 ## 四条硬规则
 
 1. **预算只许往下调**（棘轮）：`validate.py: MAX_BYTES`、`validate_readme.py: CARD_MAX_BYTES / PROFILE_BUDGET`。要放宽必须先说明理由。
-   当前 `PROFILE_BUDGET = 2_500_000`（增量透明 GIF 落地前是 4_500_000，实测 2.34 MB）。
+   当前 `PROFILE_BUDGET = 2_700_000`（增量透明 GIF 落地前是 4_500_000；实测 2.46 MB，约 91%）。
+   没卡到 2.46 MB 是因为 hop.gif 每次按当天贡献数据重渲染、体积会浮动，留 9% 给它和每日卡片刷新。
 2. **占位符必须登记**：`validate_readme.py: KNOWN_PLACEHOLDERS`。清单外的 `YOUR_*` 直接拒绝——这样"复制模板忘改"不会上线。
    现在清单是空的，所以 `readme.yml` 跑 `--strict`。新加占位符要同时登记，否则 CI 直接红。
 3. **发布目录 `profile/` 只放被 README 引用的文件**。中间产物（如 `quest-lossy.webp`）写 `.tmp/`；不再引用的卡片从 `design/cards.json` 的 `publish` 里摘掉并归档到 `retired`。

@@ -16,9 +16,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DOCS = ["README.md", "README.zh-CN.md"]
 SITE_DATA = "site/src/data/site.ts"
 CARD_MAX_BYTES = 220_000          # 与 validate.py 的 MAX_BYTES 对齐
-# profile/ 总量棘轮：只许往下调，不许上调。增量透明 GIF 落地后从 4.5MB 收到 2.5MB
-# （当前实测 2.34MB，留约 7% 余量给卡片增补）。
-PROFILE_BUDGET = 2_500_000
+# profile/ 总量棘轮：只许往下调，不许上调。增量透明 GIF 落地后从 4.5MB 收到 2.7MB
+# （实测 2.46MB，约 91%）。留这 9% 是给两个动画资产：hop.gif 每次按当天贡献数据重渲染，
+# 体积随活跃度浮动；卡片每日刷新也会小幅变化。真撞线时的杠杆是 render-*.mjs 的 FPS，
+# 不是把这个数调大。
+PROFILE_BUDGET = 2_700_000
 
 # 已登记的待修占位符。修好后从这里删掉——脚本对清单外的任何占位符都报错，
 # 这样"复制模板忘改"这类事故（YOUR-USERNAME / YOUR_EMAIL）不会再上线。
