@@ -190,14 +190,14 @@
 <summary><strong>最近公开动态 / Recent activity</strong></summary>
 
 <!-- ACTIVITY:START -->
-- 2026-11-27 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-27 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-27 · Fork · [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)
-- 2026-11-25 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-25 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-25 · 关注项目 · [xerj-org/xerj](https://github.com/xerj-org/xerj)
-- 2026-11-25 · 关注项目 · [torvalds/linux](https://github.com/torvalds/linux)
-- 2026-11-24 · 更新代码 · [Yourstandby/rust-anything](https://github.com/Yourstandby/rust-anything)
+- 2026-11-28 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-11-29 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-11-30 · Fork · [jingyaogong/minimind](https://github.com/jingyaogong/minimind)
+- 2026-11-30 · 关注项目 · [jingyaogong/minimind](https://github.com/jingyaogong/minimind)
+- 2026-11-29 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-11-29 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-11-29 · 参与讨论 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-11-28 · Pull request · opened · [earendil-works/pi](https://github.com/earendil-works/pi)
 <!-- ACTIVITY:END -->
 
 </details>
