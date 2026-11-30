@@ -2,7 +2,11 @@
 """把最新一期 weekly 手账摘要注入 README 的 WEEKLY 标记之间。
 
 手账正文是中文，所以默认只喂中文 README；英文 README 里那段是手写的，
-用 README_TARGETS 指定要注入哪些文件（逗号分隔，缺标记的会跳过）。"""
+用 README_TARGETS 指定要注入哪些文件（逗号分隔，缺标记的会跳过）。
+
+触发：extras.yml 的 "Inject latest weekly issue into README" 步骤（与 update_activity.py 同一 job，
+cron 每周一 03:37）；读完 weekly/*.md 里按文件名排序的最新一期。本地手工跑：
+README_TARGETS=README.zh-CN.md python .github/scripts/inject_weekly.py"""
 import glob
 import os
 import re

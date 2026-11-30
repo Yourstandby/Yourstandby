@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """拉最近的公开动态，注入 README 的 ACTIVITY 标记之间。
-只依赖标准库；用 GITHUB_TOKEN 提高限流额度。"""
+只依赖标准库；用 GITHUB_TOKEN 提高限流额度。
+
+触发：extras.yml 的 "Update public activity feed" 步骤（cron 每周一 03:37，或 push 到
+weekly/** 与本脚本）。CI 里必须给 GITHUB_TOKEN / GH_LOGIN / README_TARGETS；
+本地手工跑：GH_LOGIN=Yourstandby README_TARGETS=README.zh-CN.md:zh,README.md:en \
+python .github/scripts/update_activity.py（不带 token 会吃 60 次/小时的匿名限流）。"""
 import datetime as dt
 import json
 import os
