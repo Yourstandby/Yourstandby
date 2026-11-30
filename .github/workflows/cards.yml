@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - .github/scripts/gen_cards.py
+      - .github/scripts/test_gen_cards.py
+      - .github/scripts/fixtures/**
       - .github/scripts/validate.py
       - .github/scripts/publish.sh
       - .github/workflows/cards.yml
@@ -35,6 +37,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      # 排版快照：拿冻结 fixture 渲染全部卡片比对基线，不需要 token，
+      # 拦住 validate.py 看不出来的"字压到隔壁格"这类回归
+      - name: Snapshot test card renderers
+        run: python .github/scripts/test_gen_cards.py
 
       - name: Generate cards into build dir (zh, default)
         env:

@@ -10,6 +10,9 @@ on:
       - 'profile/**'
       - 'site/src/data/site.ts'
       - '.github/scripts/validate_readme.py'
+      - '.github/scripts/gen_cards.py'
+      - '.github/scripts/test_gen_cards.py'
+      - '.github/scripts/fixtures/**'
       - '.github/workflows/readme.yml'
   pull_request:
     paths:
@@ -36,3 +39,7 @@ jobs:
       # --strict：WARN 也拦。占位符清单已清空、重复锚点已修，没有遗留豁免
       - name: Lint README
         run: python .github/scripts/validate_readme.py --strict
+
+      # PR 上也能拦住卡片排版回归（不需要 token）
+      - name: Snapshot test card renderers
+        run: python .github/scripts/test_gen_cards.py
