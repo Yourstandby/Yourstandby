@@ -3,16 +3,16 @@
   "title": "AI RESEARCH × BUILDER",
   "level": 5,
   "exp": {
-    "current": 1349,
+    "current": 1363,
     "next": 2026
   },
   "xp": {
-    "total": 4774,
+    "total": 4788,
     "metrics": {
       "commits": {
-        "count": 502,
+        "count": 509,
         "weight": 2,
-        "xp": 1004
+        "xp": 1018
       },
       "pull_requests": {
         "count": 78,
@@ -131,7 +131,7 @@
     "mage": [
       [
         "HP",
-        6
+        7
       ],
       [
         "MP",
