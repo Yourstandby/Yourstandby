@@ -9,7 +9,10 @@ validate.py 守的是卡片"结构"（体积、无 script、XML 良构、必备�
     python .github/scripts/test_gen_cards.py            # 比对，失败退出码 1
     python .github/scripts/test_gen_cards.py --update   # 确认改动是有意的，重录基线
 
-fixture 里的日期与贡献量都是写死的，渲染不碰网络、不碰 GITHUB_TOKEN。
+fixture 里的日期与贡献量都是写死的，渲染不碰网络、不碰 GITHUB_TOKEN；
+fixtures/data/ 是 design/*.json + weekly/ 的冻结副本（CARDS_DATA_DIR 指过去），
+所以每日刷新的等级/经验、每周新写的手账都不会让基线失效。
+注意这个取舍：本测试守渲染器与排版，不守 design 数据本身（数据错了它看不出来）。
 新增卡片：加进 gen_cards.WRITERS 即可，本测试会自动纳入。
 """
 import datetime as dt
@@ -22,6 +25,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURE = os.path.join(HERE, "fixtures", "cards_fixture.json")
 GOLDENS = os.path.join(HERE, "fixtures", "cards_goldens.json")
+# design/*.json 与 weekly/ 的冻结副本：卡片每天按真实等级/经验/手账重画，
+# 不冻住的话基线天天空转
+DATA = os.path.join(HERE, "fixtures", "data")
 LANGS = ("zh", "en")
 
 # Windows 控制台默认 GBK，中文提示会变成乱码；CI 是 UTF-8，两边统一
@@ -51,6 +57,7 @@ def snapshots():
         fx = json.load(fh)
     user, pins = fx["user"], fx["pins"]
     today = dt.date.fromisoformat(fx["today"])
+    os.environ["CARDS_DATA_DIR"] = DATA
     out = {}
     for lang in LANGS:
         mod = load_gen_cards(lang)

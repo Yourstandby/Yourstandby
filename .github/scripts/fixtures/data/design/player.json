@@ -1,0 +1,160 @@
+{
+  "name": "YOURSTANDBY",
+  "title": "AI RESEARCH × BUILDER",
+  "level": 5,
+  "exp": {
+    "current": 1349,
+    "next": 2026
+  },
+  "xp": {
+    "total": 4774,
+    "metrics": {
+      "commits": {
+        "count": 502,
+        "weight": 2,
+        "xp": 1004
+      },
+      "pull_requests": {
+        "count": 78,
+        "weight": 40,
+        "xp": 3120
+      },
+      "issues": {
+        "count": 0,
+        "weight": 15,
+        "xp": 0
+      },
+      "stars": {
+        "count": 4,
+        "weight": 25,
+        "xp": 100
+      },
+      "repos": {
+        "count": 4,
+        "weight": 40,
+        "xp": 160
+      },
+      "followers": {
+        "count": 13,
+        "weight": 30,
+        "xp": 390
+      }
+    }
+  },
+  "party_levels": {
+    "mage": 5,
+    "knight": 7
+  },
+  "hp_max": 10,
+  "stats": [
+    {
+      "key": "CODE",
+      "value": 8,
+      "max": 10
+    },
+    {
+      "key": "DESIGN",
+      "value": 7,
+      "max": 10
+    },
+    {
+      "key": "SYSTEMS",
+      "value": 6,
+      "max": 10
+    },
+    {
+      "key": "CURIOUS",
+      "value": 9,
+      "max": 10
+    }
+  ],
+  "quests": [
+    {
+      "name": "个人像素主题主页",
+      "status": "cleared",
+      "progress": 1
+    },
+    {
+      "name": "像素资产库：色板 / 网格 / 精灵",
+      "status": "cleared",
+      "progress": 1
+    },
+    {
+      "name": "用 Rust 或 Go 写一个顺手的 CLI",
+      "status": "active",
+      "progress": 0.4
+    },
+    {
+      "name": "把可视化项目做成可分享的作品",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "name": "把一篇论文的想法做成能跑的原型",
+      "status": "locked",
+      "progress": 0
+    }
+  ],
+  "inventory": [
+    {
+      "name": "GAME PAD",
+      "desc": "玩通了会做笔记",
+      "icon": "pad"
+    },
+    {
+      "name": "SPRITE BRUSH",
+      "desc": "16×16 精灵图",
+      "icon": "brush"
+    },
+    {
+      "name": "GEAR",
+      "desc": "拆开看看原理",
+      "icon": "gear"
+    },
+    {
+      "name": "HAND BREW",
+      "desc": "一杯手冲的时间",
+      "icon": "coffee"
+    }
+  ],
+  "links": [
+    {
+      "label": "SITE",
+      "value": "yourstandby.github.io"
+    },
+    {
+      "label": "GITHUB",
+      "value": "github.com/Yourstandby"
+    }
+  ],
+  "combat": {
+    "mage": [
+      [
+        "HP",
+        6
+      ],
+      [
+        "MP",
+        5
+      ],
+      [
+        "INT",
+        5
+      ]
+    ],
+    "knight": [
+      [
+        "HP",
+        8
+      ],
+      [
+        "ATK",
+        6
+      ],
+      [
+        "DEF",
+        4
+      ]
+    ]
+  }
+}

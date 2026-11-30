@@ -18,6 +18,16 @@ TODAY = None
 
 def _today():
     return TODAY or dt.date.today()
+
+def data_root():
+    """数据根目录，默认仓库根（读 design/ 与 weekly/）。
+
+    快照测试把 CARDS_DATA_DIR 指到 fixtures/data/ 的冻结副本上，这样
+    每日刷新的等级/经验、每周新写的手账都不会让排版基线失效。
+    """
+    return os.environ.get("CARDS_DATA_DIR") or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "..")
+
 RM = "@media (prefers-reduced-motion: reduce){*{animation:none !important}}"
 
 # ---- 语言：默认中文（卡面不变），CARDS_LANG=en 出英文版 -------------------
@@ -530,7 +540,7 @@ def draw_icon(kind, t, x0, y0, unit=3):
     return "".join(out)
 
 def load_sprites():
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "sprites.json")
+    path = os.path.join(data_root(), "design", "sprites.json")
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -552,7 +562,7 @@ def draw_sprite(sprite, palette, x0, y0, unit=None):
 
 
 def load_quest():
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "quest.json")
+    path = os.path.join(data_root(), "design", "quest.json")
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)["stages"]
 
@@ -644,7 +654,7 @@ def render_party(_data, t):
 
 
 def player_path():
-    return os.path.join(os.path.dirname(__file__), "..", "..", "design", "player.json")
+    return os.path.join(data_root(), "design", "player.json")
 
 
 def load_player():
@@ -656,7 +666,7 @@ def load_player():
 # 规则放在 design/leveling.json，改权重/曲线不用碰代码。
 
 def load_leveling():
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "leveling.json")
+    path = os.path.join(data_root(), "design", "leveling.json")
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -966,7 +976,7 @@ def render_gear(data, t):
 
 
 def load_weekly(limit=3):
-    root = os.path.join(os.path.dirname(__file__), "..", "..", "weekly")
+    root = os.path.join(data_root(), "weekly")
     files = sorted(glob.glob(os.path.join(root, "*", "issue-*.md")))
     rows = []
     for f in files[-limit:][::-1]:
@@ -1055,7 +1065,7 @@ def tech_tile(item, t, x, y, scale=2):
 
 
 def load_icons():
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "icons.json")
+    path = os.path.join(data_root(), "design", "icons.json")
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -1073,7 +1083,7 @@ def tech_tile(slug, icons, x, y, size=24, inset=2):
 
 
 def load_stack():
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "stack.json")
+    path = os.path.join(data_root(), "design", "stack.json")
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -1160,7 +1170,7 @@ def main():
 
     # design/cards.json 是发布的唯一真相：不在清单里的卡片不生成，
     # 免得天天渲染一张没人引用的 SVG（validate_readme.py 会拒绝孤儿卡片）。
-    publish_path = os.path.join(os.path.dirname(__file__), "..", "..", "design", "cards.json")
+    publish_path = os.path.join(data_root(), "design", "cards.json")
     if os.path.exists(publish_path):
         with open(publish_path, encoding="utf-8") as fh:
             publish = set(json.load(fh).get("publish", []))

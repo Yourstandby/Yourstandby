@@ -1,0 +1,54 @@
+[
+  {
+    "label": "LANGUAGES",
+    "pct": 16,
+    "max": 20,
+    "items": [
+      "typescript",
+      "python",
+      "rust",
+      "dotnet",
+      "go"
+    ]
+  },
+  {
+    "label": "FRONTEND",
+    "pct": 12,
+    "max": 20,
+    "items": [
+      "react",
+      "astro",
+      "css"
+    ]
+  },
+  {
+    "label": "BACKEND",
+    "pct": 10,
+    "max": 20,
+    "items": [
+      "nodedotjs",
+      "fastapi",
+      "postgresql"
+    ]
+  },
+  {
+    "label": "TOOLING",
+    "pct": 13,
+    "max": 20,
+    "items": [
+      "git",
+      "docker",
+      "githubactions"
+    ]
+  },
+  {
+    "label": "DESIGN",
+    "pct": 14,
+    "max": 20,
+    "items": [
+      "svg",
+      "figma",
+      "framer"
+    ]
+  }
+]

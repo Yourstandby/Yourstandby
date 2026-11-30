@@ -21,6 +21,8 @@ design/*.json ──test_gen_cards.py──▶ 与 fixture 基线比对（排版
 为什么第一条要单独存在：`validate.py` 只看结构，`字压到隔壁格` 这种 bug（见 b6314f9）在结构上完全合法，
 只有"跟上一版逐字节比"能拦住。基线是 `.github/scripts/fixtures/cards_goldens.json`，
 fixture 里的日期与贡献量写死，渲染不碰网络也不碰 token。
+`fixtures/data/` 是 `design/*.json` + `weekly/` 的冻结副本（渲染时 `CARDS_DATA_DIR` 指过去），
+所以每日刷新的等级/经验、每周新写的手账不会让基线空转。取舍是明说的：这道闸门守渲染器与排版，不守 design 数据本身。
 
 ## 四条硬规则
 
