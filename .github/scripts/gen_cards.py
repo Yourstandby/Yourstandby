@@ -10,6 +10,14 @@ import sys
 import urllib.request
 
 MONO = "ui-monospace, SFMono-Regular, Consolas, Menlo, monospace"
+
+# "今天"只影响滚动窗口（贡献热力 / 周内节律）。测试要可复现，会把 TODAY 固定成
+# fixture 里的日期；线上留 None，用真实的今天。
+TODAY = None
+
+
+def _today():
+    return TODAY or dt.date.today()
 RM = "@media (prefers-reduced-motion: reduce){*{animation:none !important}}"
 
 # ---- 语言：默认中文（卡面不变），CARDS_LANG=en 出英文版 -------------------
@@ -329,7 +337,7 @@ def render_rhythm(data, t):
     cal = data["contributionsCollection"]["contributionCalendar"]
     days = sorted((d for w in cal["weeks"] for d in w["contributionDays"]),
                   key=lambda d: d["date"])
-    today = dt.date.today()
+    today = _today()
     days = [d for d in days if dt.date.fromisoformat(d["date"]) <= today][-7:]
     counts = [d["contributionCount"] for d in days]
     peak = max(counts) or 1
@@ -1112,12 +1120,23 @@ def render_pin(repo, t):
                  T(f"{repo['name']} 项目卡片", f"{repo['name']} project card"), desc[:120])
 
 
+# 卡片注册表：main() 与 test_gen_cards.py 共用同一份，新卡加在这里就同时被渲染和快照测试覆盖
+WRITERS = {"stats": render_stats, "top-langs": render_langs,
+           "streak": render_streak, "contrib": render_contrib,
+           "stack": render_stack, "player": render_player,
+           "quests": render_quests, "inventory": render_inventory,
+           "gear": render_gear, "log": render_log, "comms": render_contact,
+           "party": render_party, "trials": render_trials,
+           "contrib3d": render_contrib3d, "rhythm": render_rhythm,
+           "footer": render_footer}
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     login = os.environ.get("GH_LOGIN", "Yourstandby")
     if not token:
         raise SystemExit("missing GITHUB_TOKEN")
-    today = dt.date.today()
+    today = _today()
     start = today - dt.timedelta(days=364)
     data = gql(token, QUERY, {"login": login,
                        "from": start.isoformat() + "T00:00:00Z",
@@ -1130,14 +1149,7 @@ def main():
             print("stamped level into:", ", ".join(stamped))
     out = os.environ.get("OUT_DIR", ".build")
     os.makedirs(out, exist_ok=True)
-    writers = {"stats": render_stats, "top-langs": render_langs,
-               "streak": render_streak, "contrib": render_contrib,
-               "stack": render_stack, "player": render_player,
-               "quests": render_quests, "inventory": render_inventory,
-               "gear": render_gear, "log": render_log, "comms": render_contact,
-               "party": render_party, "trials": render_trials,
-               "contrib3d": render_contrib3d, "rhythm": render_rhythm,
-               "footer": render_footer}
+    writers = dict(WRITERS)
     pins = []
     for repo_name in PIN_REPOS:
         repo = gql(token, PIN_QUERY, {"owner": login, "name": repo_name}).get("repository")
