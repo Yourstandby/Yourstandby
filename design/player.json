@@ -3,21 +3,21 @@
   "title": "AI RESEARCH × BUILDER",
   "level": 5,
   "exp": {
-    "current": 1519,
+    "current": 1675,
     "next": 2026
   },
   "xp": {
-    "total": 4944,
+    "total": 5100,
     "metrics": {
       "commits": {
-        "count": 512,
+        "count": 515,
         "weight": 2,
-        "xp": 1024
+        "xp": 1030
       },
       "pull_requests": {
-        "count": 81,
+        "count": 84,
         "weight": 40,
-        "xp": 3240
+        "xp": 3360
       },
       "issues": {
         "count": 0,
@@ -35,9 +35,9 @@
         "xp": 160
       },
       "followers": {
-        "count": 14,
+        "count": 15,
         "weight": 30,
-        "xp": 420
+        "xp": 450
       }
     }
   },
