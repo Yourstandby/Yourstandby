@@ -2,8 +2,8 @@
   <title id="bt">Yourstandby — 火红像素工作台</title>
   <desc id="bd">左侧燃烧的像素火焰，右侧 YOURSTANDBY 标题与 CODE × FIRE × CURIOSITY 副标题</desc>
   <defs>
-    <pattern id="dot" width="32" height="32" patternUnits="userSpaceOnUse">
-      <rect width="2" height="2" fill="#1A0D0A"/>
+    <pattern id="dot" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="translate(0 8)">
+      <rect width="2" height="2" fill="#1A0D0A" fill-opacity=".5"/>
     </pattern>
     <style>
       .f1,.f2,.f3{opacity:1}
@@ -80,18 +80,18 @@
   <!-- 标题：硬投影 4px 偏移，无模糊 -->
   <text x="284" y="116" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="68" font-weight="700" letter-spacing="6" fill="#8A1400">YOURSTANDBY</text>
   <text x="280" y="112" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="68" font-weight="700" letter-spacing="6" fill="#1A0D0A">YOURSTANDBY</text>
-  <text x="282" y="162" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="22" letter-spacing="5" fill="#5C3A32">CODE x FIRE x CURIOSITY</text>
+  <text x="282" y="162" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="24" letter-spacing="5" fill="#5C3A32">CODE x FIRE x CURIOSITY</text>
 
   <!-- 状态面板 -->
   <g>
     <rect x="900" y="48" width="236" height="128" fill="none" stroke="#1A0D0A" stroke-width="2"/>
     <rect x="900" y="48" width="8" height="8" fill="#C81E00"/>
-    <text x="924" y="84" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="3" fill="#8A6A64">STATUS</text>
-    <rect class="live" x="924" y="100" width="10" height="10" fill="#C81E00"/>
-    <text x="944" y="110" font-family="ui-monospace, Consolas, monospace" font-size="18" letter-spacing="3" fill="#1A0D0A">ONLINE</text>
-    <text x="924" y="146" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="3" fill="#8A6A64">LV.05 · BUILDER</text>
-    <rect x="1024" y="132" width="88" height="14" fill="#1A0D0A"/>
-    <rect x="1024" y="132" width="60" height="14" fill="#C81E00"/>
+    <text x="924" y="80" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="3" fill="#5C3A32">STATUS</text>
+    <rect class="live" x="924" y="96" width="10" height="10" fill="#C81E00"/>
+    <text x="944" y="106" font-family="ui-monospace, Consolas, monospace" font-size="18" letter-spacing="3" fill="#1A0D0A">ONLINE</text>
+    <text x="924" y="132" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="3" fill="#5C3A32">LV.05 · BUILDER</text>
+    <rect x="924" y="144" width="188" height="14" fill="#1A0D0A" fill-opacity=".2"/>
+    <rect x="924" y="144" width="128" height="14" fill="#C81E00"/>
   </g>
 
   <rect class="scan" y="0" width="1200" height="2" fill="#C81E00"/>
