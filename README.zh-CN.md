@@ -189,14 +189,14 @@
 <summary><strong>最近公开动态 / Recent activity</strong></summary>
 
 <!-- ACTIVITY:START -->
-- 2026-11-28 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-29 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-30 · Fork · [jingyaogong/minimind](https://github.com/jingyaogong/minimind)
-- 2026-11-30 · 关注项目 · [jingyaogong/minimind](https://github.com/jingyaogong/minimind)
-- 2026-11-29 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-29 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-29 · 参与讨论 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-11-28 · Pull request · opened · [earendil-works/pi](https://github.com/earendil-works/pi)
+- 2026-12-07 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-07 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-07 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-05 · 更新代码 · [Yourstandby/RPiForge](https://github.com/Yourstandby/RPiForge)
+- 2026-12-05 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-06 · 关注项目 · [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
+- 2026-12-06 · Fork · [sopaco/cowork-forge](https://github.com/sopaco/cowork-forge)
+- 2026-12-06 · 关注项目 · [sopaco/cowork-forge](https://github.com/sopaco/cowork-forge)
 <!-- ACTIVITY:END -->
 
 </details>
