@@ -3,21 +3,21 @@
   "title": "AI RESEARCH × BUILDER",
   "level": 6,
   "exp": {
-    "current": 1943,
+    "current": 2269,
     "next": 2568
   },
   "xp": {
-    "total": 7394,
+    "total": 7720,
     "metrics": {
       "commits": {
-        "count": 807,
+        "count": 870,
         "weight": 2,
-        "xp": 1614
+        "xp": 1740
       },
       "pull_requests": {
-        "count": 126,
+        "count": 131,
         "weight": 40,
-        "xp": 5040
+        "xp": 5240
       },
       "issues": {
         "count": 0,
@@ -131,11 +131,11 @@
     "mage": [
       [
         "HP",
-        8
+        9
       ],
       [
         "MP",
-        6
+        7
       ],
       [
         "INT",
