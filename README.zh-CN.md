@@ -189,14 +189,14 @@
 <summary><strong>最近公开动态 / Recent activity</strong></summary>
 
 <!-- ACTIVITY:START -->
-- 2026-12-14 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-14 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-14 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-13 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-14 · Pull request · closed · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-14 · 参与讨论 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
-- 2026-12-12 · Fork · [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
-- 2026-12-11 · 发布版本 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-19 · 更新代码 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-19 · Pull request · opened · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-18 · Pull request · merged · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-15 · 更新代码 · [Yourstandby/pi](https://github.com/Yourstandby/pi)
+- 2026-12-15 · 新建仓库 · [Yourstandby/PiForge](https://github.com/Yourstandby/PiForge)
+- 2026-12-15 · Fork · [OpenFOAM/OpenFOAM-dev](https://github.com/OpenFOAM/OpenFOAM-dev)
+- 2026-12-15 · 关注项目 · [OpenFOAM/OpenFOAM-dev](https://github.com/OpenFOAM/OpenFOAM-dev)
+- 2026-12-15 · 关注项目 · [XiaomingX/ai-money-maker-handbook](https://github.com/XiaomingX/ai-money-maker-handbook)
 <!-- ACTIVITY:END -->
 
 </details>
