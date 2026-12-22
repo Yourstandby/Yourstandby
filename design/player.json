@@ -1,23 +1,23 @@
 {
   "name": "YOURSTANDBY",
   "title": "AI RESEARCH × BUILDER",
-  "level": 6,
+  "level": 7,
   "exp": {
-    "current": 2519,
-    "next": 2568
+    "current": 131,
+    "next": 3137
   },
   "xp": {
-    "total": 7970,
+    "total": 8150,
     "metrics": {
       "commits": {
-        "count": 900,
+        "count": 930,
         "weight": 2,
-        "xp": 1800
+        "xp": 1860
       },
       "pull_requests": {
-        "count": 135,
+        "count": 138,
         "weight": 40,
-        "xp": 5400
+        "xp": 5520
       },
       "issues": {
         "count": 0,
@@ -42,8 +42,8 @@
     }
   },
   "party_levels": {
-    "mage": 6,
-    "knight": 8
+    "mage": 7,
+    "knight": 9
   },
   "hp_max": 10,
   "stats": [
